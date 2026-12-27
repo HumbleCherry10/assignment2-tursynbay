@@ -1,0 +1,550 @@
+{
+  "info": {
+    "name": "Assignment 2 - Expenses API with Express 5 (Variant 9 - Dias Tursynbay)",
+    "description": "Express 5 MVC REST API for Expenses (SE-2537, Student ID 254859, Variant 9). Includes all 7 endpoints, category filter, and 5 error cases (invalid JSON, validation error, record not found 404, unsupported method 405, unknown path 404).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "createdId",
+      "value": "e3e7866d-2329-4462-b91d-377f14eb5fa9",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Endpoints",
+      "item": [
+        {
+          "name": "1. GET / - API Info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Has X-Request-Id header and student info', function () {",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.be.a('string').and.not.be.empty;",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.fullName).to.eql('Dias Tursynbay');",
+                  "  pm.expect(body.data.group).to.eql('SE-2537');",
+                  "  pm.expect(body.data.variant).to.eql(9);",
+                  "  pm.expect(body.data.endpoints).to.be.an('array').with.lengthOf(7);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. GET /api/expenses - List All Expenses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Returns count, array, and X-Request-Id', function () {",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.be.a('string').and.not.be.empty;",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data).to.be.an('array');",
+                  "  pm.expect(body.count).to.eql(body.data.length);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. GET /api/expenses?category=food - Filter by Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('All items match category case-insensitively', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.count).to.eql(body.data.length);",
+                  "  body.data.forEach(item => {",
+                  "    pm.expect(item.category.toLowerCase()).to.eql('food');",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses?category=food",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "food"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. POST /api/expenses - Create Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Has Location, X-Request-Id, and server-generated fields', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.id).to.be.a('string');",
+                  "  pm.expect(body.data.createdAt).to.be.a('string');",
+                  "  pm.expect(body.data.updatedAt).to.be.a('string');",
+                  "  pm.expect(pm.response.headers.get('Location')).to.eql('/api/expenses/' + body.data.id);",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.be.a('string').and.not.be.empty;",
+                  "  pm.collectionVariables.set('createdId', body.data.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Notebook and pens\",\n  \"amount\": 1450,\n  \"category\": \"Education\",\n  \"date\": \"2026-12-27\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. GET /api/expenses/:id - Get One Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Returns matching record', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.id).to.eql(pm.collectionVariables.get('createdId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{createdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{createdId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. PUT /api/expenses/:id - Replace Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Replaces record fields and omits unset optional date', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.description).to.eql('Graphing calculator battery');",
+                  "  pm.expect(body.data.amount).to.eql(2200);",
+                  "  pm.expect(body.data.category).to.eql('Education');",
+                  "  pm.expect(body.data).to.not.have.property('date');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Graphing calculator battery\",\n  \"amount\": 2200,\n  \"category\": \"Education\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{createdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{createdId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. PATCH /api/expenses/:id - Partial Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Updates only sent field', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.amount).to.eql(2500);",
+                  "  pm.expect(body.data.category).to.eql('Education');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 2500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{createdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{createdId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. DELETE /api/expenses/:id - Delete Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});",
+                  "pm.test('Response body is empty', function () {",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{createdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{createdId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "Error 1: Invalid JSON (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('Returns exact invalid JSON message without details', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.status).to.eql(400);",
+                  "  pm.expect(body.error.message).to.eql('Invalid JSON in request body');",
+                  "  pm.expect(body.error).to.not.have.property('details');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"description\": \"Unclosed JSON"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Error 2: Validation Error (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('Lists all validation errors in details', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.status).to.eql(400);",
+                  "  pm.expect(body.error.message).to.eql('Validation failed');",
+                  "  pm.expect(body.error.details).to.be.an('array').with.lengthOf(4);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": -100,\n  \"category\": \"   \",\n  \"date\": \"2026-02-30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Error 3: Record Not Found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('Returns JSON error object', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.status).to.eql(404);",
+                  "  pm.expect(body.error.message).to.eql('Expense not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/00000000-0000-4000-8000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "00000000-0000-4000-8000-000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Error 4: Unsupported Method (405)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 405', function () {",
+                  "  pm.response.to.have.status(405);",
+                  "});",
+                  "pm.test('Includes Allow header', function () {",
+                  "  pm.expect(pm.response.headers.get('Allow')).to.eql('GET, POST');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Error 5: Unknown Path (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('Returns JSON error for unknown route', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.status).to.eql(404);",
+                  "  pm.expect(body.error.message).to.eql('Route not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/unknown",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "unknown"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
