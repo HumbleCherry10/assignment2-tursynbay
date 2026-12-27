@@ -1,0 +1,55 @@
+[
+  {
+    "id": "e3e7866d-2329-4462-b91d-377f14eb5fa9",
+    "description": "Lunch at university canteen",
+    "amount": 1850,
+    "category": "Food",
+    "date": "2026-12-15",
+    "createdAt": "2026-12-15T07:35:00.000Z",
+    "updatedAt": "2026-12-15T07:35:00.000Z"
+  },
+  {
+    "id": "7e3dfc0f-1502-47b3-ab49-a795ad933a37",
+    "description": "City bus monthly pass",
+    "amount": 7500,
+    "category": "Transport",
+    "date": "2026-12-01",
+    "createdAt": "2026-12-01T08:10:00.000Z",
+    "updatedAt": "2026-12-01T08:10:00.000Z"
+  },
+  {
+    "id": "ccc83165-38f6-40a6-a9b7-d3cb3430fb3f",
+    "description": "Node.js Design Patterns textbook",
+    "amount": 12500,
+    "category": "Education",
+    "date": "2026-12-08",
+    "createdAt": "2026-12-08T12:45:00.000Z",
+    "updatedAt": "2026-12-08T12:45:00.000Z"
+  },
+  {
+    "id": "908d5ce5-5102-43c3-a46d-ec76021263d8",
+    "description": "Coffee and pastry before lecture",
+    "amount": 1250.5,
+    "category": "food",
+    "date": "2026-12-18",
+    "createdAt": "2026-12-18T03:50:00.000Z",
+    "updatedAt": "2026-12-18T03:50:00.000Z"
+  },
+  {
+    "id": "2a096362-90f3-41ff-8d75-776c026f0a9a",
+    "description": "Dormitory internet subscription",
+    "amount": 4500,
+    "category": "Utilities",
+    "date": "2026-12-05",
+    "createdAt": "2026-12-05T15:20:00.000Z",
+    "updatedAt": "2026-12-05T15:20:00.000Z"
+  },
+  {
+    "id": "42801e69-2524-4d6b-8ce0-a5687f3051de",
+    "description": "Taxi to campus during snowstorm",
+    "amount": 2100,
+    "category": "Transport",
+    "createdAt": "2026-12-19T04:15:00.000Z",
+    "updatedAt": "2026-12-19T04:15:00.000Z"
+  }
+]
